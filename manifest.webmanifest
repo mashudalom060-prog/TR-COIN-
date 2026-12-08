@@ -1,1 +1,10 @@
-{"name":"TR COIN","short_name":"TR COIN","start_url":"./","display":"standalone","background_color":"#f4f5fb","theme_color":"#17133b","icons":[]}
+
+{
+  "name": "TR COIN",
+  "short_name": "TR COIN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f5fb",
+  "theme_color": "#17133b",
+  "icons": []
+}

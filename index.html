@@ -215,8 +215,13 @@ let mine=db.buyRequests.filter(r=>r.userId===current.id).slice().reverse();
 return `<div class="panel">
 <h2>BUY COINS — DEMO</h2>
 <div class="note">This is a simulated demo. The graphic is NOT a payment QR. Do not send USDT or real funds. No blockchain transaction is accepted or verified.</div>
-<div class="qr"><span>DEMO QR</span></div>
-<p style="text-align:center;font-weight:bold">NOT SCANNABLE — DEMO ONLY</p>
+<div class="panel">
+  <h3>DEMO ADDRESS</h3>
+  <div class="row">
+    <b>TRCOIN-DEMO-ONLY-001</b>
+  </div>
+  <p class="sub">Demo address only. Not a real wallet. Do not send money or USDT.</p>
+</div>
 <div class="row"><span>Minimum demo amount</span><b>50 units</b></div>
 <div class="row"><span>Demo conversion rate</span><b>109 virtual coins / unit</b></div>
 <div class="field"><label>Demo amount (minimum 50)</label><input id="buyAmount" type="number" min="50" step="1" placeholder="Enter 50 or more"></div>

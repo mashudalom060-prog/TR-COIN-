@@ -1,214 +1,317 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17133b">
-<title>TR COIN — Wallet & Operations</title>
+<title>TR COIN</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#f4f5fb;--ink:#17172d;--muted:#777b91;--purple:#5c4be6;--line:#e9eaf3;--green:#159b70;--red:#d64b63}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer;border:0}
-.shell{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:22px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#7768ff,#3426a8);display:grid;place-items:center;color:white;font-weight:900}
-.pill{font-size:11px;background:#eeecff;color:#5142d3;border-radius:30px;padding:6px 10px;font-weight:700}
-.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 28px #29215d0a}
-.login-wrap{max-width:440px;margin:7vh auto}.sub{color:var(--muted);line-height:1.5}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;color:#555a70;font-weight:650}.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;outline:none;background:#fff}
-.field input:focus,.field select:focus{border-color:var(--purple)}
-.btn{padding:12px 16px;border-radius:12px;font-weight:750}.primary{background:var(--purple);color:white}.secondary{background:#efedff;color:#5142d3}.danger{background:#fff0f2;color:var(--red)}.wide{width:100%}
-.note{background:#f5f3ff;border:1px solid #e5e1ff;color:#5145a6;border-radius:12px;padding:11px 13px;font-size:12px;line-height:1.45;margin-top:15px}
-.error{color:var(--red);font-size:13px;min-height:18px}.hidden{display:none!important}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.side{align-self:start;position:sticky;top:15px}.nav{display:grid;gap:7px;margin-top:18px}.nav button{text-align:left;padding:12px;border-radius:11px;background:transparent;color:#656980;font-weight:650}.nav button.active,.nav button:hover{background:#f0eeff;color:#5142d3}
-.content{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.welcome h1{margin:0;font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.hero{background:linear-gradient(120deg,#28205f,#6557e8);color:white;border-radius:20px;padding:23px;margin-bottom:15px}.hero small{opacity:.8}.hero strong{display:block;font-size:32px;margin:9px 0}.hero .sub{color:#e3e0ff}
-.section{margin-top:16px}.section h2{font-size:17px;margin:0 0 13px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.tag{font-size:11px;padding:5px 8px;border-radius:20px;background:#eaf8f2;color:#16835f;font-weight:750}.tag.off{background:#f1f1f5;color:#777}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700}
-.toggle{display:flex;align-items:center;gap:10px}.toggle input{width:20px;height:20px;accent-color:var(--purple)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#211d48;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0002;z-index:9}
-@media(max-width:760px){.shell{padding:14px}.layout{grid-template-columns:1fr}.side{position:static}.nav{grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;padding:10px 5px;font-size:12px}.grid{grid-template-columns:1fr 1fr}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:22px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.panel{padding:17px}}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fb;color:#19182d;font:15px Arial,sans-serif}
+.shell{max-width:1050px;margin:auto;padding:18px}
+.panel{background:white;border:1px solid #e9eaf3;border-radius:17px;padding:20px;margin-bottom:15px}
+.brand{font-size:23px;font-weight:bold;margin-bottom:20px}
+.logo{display:inline-grid;place-items:center;background:#5c4be6;color:white;width:38px;height:38px;border-radius:12px}
+h1{font-size:24px}h2{font-size:18px}
+.sub{color:#777b91;line-height:1.5}
+.field{margin:14px 0}
+label{display:block;font-size:13px;margin-bottom:7px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.btn{padding:12px 16px;border:0;border-radius:10px;font-weight:bold;cursor:pointer}
+.primary{background:#5c4be6;color:white}
+.secondary{background:#eeecff;color:#5142d3}
+.danger{background:#fff0f2;color:#d64b63}
+.wide{width:100%}
+.hidden{display:none!important}
+.note{background:#f2efff;color:#5142a6;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;margin:12px 0}
+.error{color:#d64b63;font-size:13px}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:15px}
+.nav button{display:block;width:100%;text-align:left;padding:12px;border:0;border-radius:9px;background:white;margin:5px 0;color:#5142d3;font-weight:bold;cursor:pointer}
+.nav button.active{background:#eeecff}
+.hero{background:linear-gradient(120deg,#28205f,#6557e8);color:white;padding:23px;border-radius:17px;margin-bottom:15px}
+.hero strong{display:block;font-size:30px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:white;padding:16px;border-radius:14px}
+.stat strong{display:block;font-size:23px;margin-top:9px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.tag{background:#eaf8f2;color:#16835f;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:bold}
+.off{background:#f1f1f5;color:#777}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #eee;font-size:13px}
+.tablewrap{overflow:auto}
+.qr{width:210px;height:210px;margin:20px auto;background:repeating-conic-gradient(#222 0% 25%,white 0% 50%) 0/18px 18px;border:12px solid white;outline:1px solid #ddd;display:grid;place-items:center}
+.qr span{background:white;padding:12px;font-weight:bold}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;font-size:12px;padding:10px 4px}.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="logo">T</div> TR COIN</div><span class="pill">VIRTUAL WALLET WORKSPACE</span></header>
+<div class="brand"><span class="logo">T</span> TR COIN</div>
 
-<section id="login" class="panel login-wrap">
-<div class="brand" style="margin-bottom:8px"><div class="logo">T</div> Welcome to TR COIN</div>
-<p class="sub">Sign in to your workspace. User, Officer and Admin access are separate.</p>
-<div class="field"><label>Account type</label><select id="role"><option value="user">User</option><option value="officer">Officer</option><option value="admin">Admin</option></select></div>
-<div class="field"><label>Login ID</label><input id="loginId" autocomplete="username" placeholder="Enter your ID"></div>
-<div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password"></div>
-<button class="btn primary wide" id="loginBtn">Sign in</button><div id="loginError" class="error"></div>
-<div class="note">This is a virtual-balance prototype. Accounts are stored only in this browser; they do not sync across devices. It does not accept deposits, process UPI payments, or transfer real money. Do not enter a real UPI PIN or banking password.</div>
-<p class="sub" style="font-size:12px;margin-bottom:0">Sample access: User <b>user01 / user123</b> · Officer <b>officer01 / officer123</b> · Admin <b>admin01 / admin123</b></p>
-<button class="btn secondary wide" id="showRegister" style="margin-top:10px">Create new user account</button>
+<section id="login" class="panel">
+<h2>Welcome to TR COIN</h2>
+<p class="sub">Sign in to your account</p>
+<div class="field">
+<label>Account type</label>
+<select id="role">
+<option value="user">User</option>
+<option value="officer">Officer</option>
+<option value="admin">Admin</option>
+</select>
+</div>
+<div class="field"><label>Login ID</label><input id="loginId" placeholder="Enter ID"></div>
+<div class="field"><label>Password</label><input id="password" type="password" placeholder="Enter password"></div>
+<button class="btn primary wide" id="loginBtn">Login</button>
+<div id="loginError" class="error"></div>
+<div class="note">DEMO ONLY. No real USDT, UPI payments, deposits or transfers. Accounts and requests are stored only in this browser.</div>
+<p class="sub">Demo User: user01 / user123<br>Demo Officer: officer01 / officer123<br>Demo Admin: admin01 / admin123</p>
+<button class="btn secondary wide" id="showRegister">Create new account</button>
 </section>
 
-<section id="register" class="panel login-wrap hidden">
-<div class="brand"><div class="logo">T</div> Create TR COIN account</div>
-<p class="sub">New users receive an automatically generated User ID.</p>
-<div class="field"><label>Full name</label><input id="regName" placeholder="Your name"></div>
-<div class="field"><label>Create password (minimum 6 characters)</label><input id="regPassword" type="password" placeholder="Create password"></div>
-<button class="btn primary wide" id="registerBtn">Create account</button>
-<div id="regError" class="error"></div>
-<button class="btn secondary wide" id="backLogin">Back to login</button>
-<div class="note">Prototype registration stores accounts only in this browser. It is not secure for public use and does not sync between devices.</div>
+<section id="register" class="panel hidden">
+<h2>Create account</h2>
+<div class="field"><label>Full name</label><input id="regName"></div>
+<div class="field"><label>Password (minimum 6 characters)</label><input id="regPassword" type="password"></div>
+<button class="btn primary wide" id="registerBtn">Register</button>
+<p id="regError" class="error"></p>
+<button class="btn secondary wide" id="backLogin">Back to Login</button>
 </section>
 
 <section id="app" class="hidden">
 <div class="layout">
-<aside class="panel side">
-<div><b id="sideName">Account</b><div class="sub" id="sideRole" style="font-size:12px"></div></div>
-<nav class="nav" id="nav"></nav>
-<button class="btn secondary wide" style="margin-top:18px" id="logout">Log out</button>
+<aside class="panel">
+<b id="sideName">Account</b>
+<p class="sub" id="sideRole"></p>
+<div class="nav" id="nav"></div>
+<button class="btn secondary wide" id="logout">Logout</button>
 </aside>
-<main class="content">
-<div class="welcome"><div><h1 id="pageTitle">Dashboard</h1><div class="sub" id="pageSub">Your account overview</div></div><span class="pill" id="rolePill">USER</span></div>
+<main>
+<h1 id="pageTitle">Dashboard</h1>
+<p class="sub" id="pageSub"></p>
 <div id="view"></div>
 </main>
 </div>
 </section>
 </div>
-<div id="toast" class="toast hidden"></div>
 
 <script>
-const KEY='tr_coin_workspace_v1';
+const KEY="tr_coin_workspace_v1";
 const seed={
-users:[{id:'user01',name:'Demo User',password:'user123',balance:1250,upi:'demo@upi',sell:false,commission:0}],
-officers:[{id:'officer01',name:'Demo Officer',password:'officer123'}],
+users:[{id:"user01",name:"Demo User",password:"user123",balance:1250,upi:"",sell:false,commission:0}],
+officers:[{id:"officer01",name:"Demo Officer",password:"officer123"}],
 settings:{commission:3.5,sellRate:100},
-transactions:[]
+transactions:[],
+buyRequests:[]
 };
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch{return structuredClone(seed)}}
-let db=load(),current=null,page='Dashboard';
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function money(n){return '₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.remove('hidden');setTimeout(()=>e.classList.add('hidden'),2200)}
-function signIn(){
-let role=document.getElementById('role').value,id=document.getElementById('loginId').value.trim(),pw=document.getElementById('password').value;
-let pool=role==='user'?db.users:role==='officer'?db.officers:[{id:'admin01',name:'Administrator',password:'admin123'}];
-let a=pool.find(x=>x.id===id&&x.password===pw);
-if(!a){document.getElementById('loginError').textContent='Incorrect ID or password.';return}
-current={...a,role};
-document.getElementById('login').classList.add('hidden');
-document.getElementById('register').classList.add('hidden');
-document.getElementById('app').classList.remove('hidden');
-document.getElementById('sideName').textContent=a.name;
-document.getElementById('sideRole').textContent=role.toUpperCase()+' · '+a.id;
-document.getElementById('rolePill').textContent=role.toUpperCase();
-buildNav();render('Dashboard')
+function load(){
+try{
+let d=JSON.parse(localStorage.getItem(KEY));
+if(!d)d=seed;
+if(!d.buyRequests)d.buyRequests=[];
+return d;
+}catch(e){return JSON.parse(JSON.stringify(seed))}
 }
-document.getElementById('loginBtn').onclick=signIn;
-document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn()});
-document.getElementById('showRegister').onclick=()=>{
-document.getElementById('login').classList.add('hidden');
-document.getElementById('register').classList.remove('hidden')
+let db=load(),current=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(s){alert(s)}
+
+function signIn(){
+let role=document.getElementById("role").value;
+let id=document.getElementById("loginId").value.trim();
+let pw=document.getElementById("password").value;
+let pool=role==="user"?db.users:role==="officer"?db.officers:[{id:"admin01",name:"Administrator",password:"admin123"}];
+let a=pool.find(x=>x.id===id&&x.password===pw);
+if(!a){document.getElementById("loginError").textContent="Incorrect ID or password";return}
+current={...a,role};
+document.getElementById("login").classList.add("hidden");
+document.getElementById("register").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+document.getElementById("sideName").textContent=a.name;
+document.getElementById("sideRole").textContent=role.toUpperCase()+" · "+a.id;
+buildNav();
+render("Dashboard");
+}
+document.getElementById("loginBtn").onclick=signIn;
+document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")signIn()});
+
+document.getElementById("showRegister").onclick=()=>{
+document.getElementById("login").classList.add("hidden");
+document.getElementById("register").classList.remove("hidden");
 };
-document.getElementById('backLogin').onclick=()=>{
-document.getElementById('register').classList.add('hidden');
-document.getElementById('login').classList.remove('hidden')
+document.getElementById("backLogin").onclick=()=>{
+document.getElementById("register").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
 };
-document.getElementById('registerBtn').onclick=()=>{
-let name=document.getElementById('regName').value.trim(),password=document.getElementById('regPassword').value;
-let err=document.getElementById('regError');
-if(!name||password.length<6){err.textContent='Enter your name and a password with at least 6 characters.';return}
-let next=Math.max(100001,...db.users.map(u=>Number(String(u.id).replace('TR',''))||0))+1;
-let id='TR'+next;
-db.users.push({id,name,password,balance:0,upi:'',sell:false,commission:0});
+document.getElementById("registerBtn").onclick=()=>{
+let name=document.getElementById("regName").value.trim();
+let password=document.getElementById("regPassword").value;
+if(!name||password.length<6){document.getElementById("regError").textContent="Enter name and password of 6+ characters";return}
+let next=Math.max(100001,...db.users.map(u=>Number(String(u.id).replace("TR",""))||0))+1;
+let id="TR"+next;
+db.users.push({id,name,password,balance:0,upi:"",sell:false,commission:0});
 save();
-err.textContent='Account created! Your User ID is '+id+'. Please save it.';
-document.getElementById('login').classList.remove('hidden');
-document.getElementById('register').classList.add('hidden');
-document.getElementById('role').value='user';
-document.getElementById('loginId').value=id;
-document.getElementById('password').value=password;
+document.getElementById("register").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("role").value="user";
+document.getElementById("loginId").value=id;
+document.getElementById("password").value=password;
+alert("Account created. Your User ID is "+id);
 };
-document.getElementById('logout').onclick=()=>{
+
+document.getElementById("logout").onclick=()=>{
 current=null;
-document.getElementById('app').classList.add('hidden');
-document.getElementById('login').classList.remove('hidden');
-document.getElementById('loginId').value='';
-document.getElementById('password').value=''
+document.getElementById("app").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
 };
+
 function buildNav(){
-let items=current.role==='user'?['Dashboard','My Profile','Activity']:current.role==='officer'?['Dashboard','Sell Requests','Users']:['Dashboard','Sell Requests','Users','Officers','Settings','Activity'];
-document.getElementById('nav').innerHTML=items.map(x=>`<button data-page="${x}" class="${x===page?'active':''}">${x}</button>`).join('');
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>render(b.dataset.page))
+let items=current.role==="user"?["Dashboard","Buy Coins","My Profile","Activity"]:
+current.role==="officer"?["Dashboard","Sell Requests","Users"]:
+["Dashboard","Buy Requests","Sell Requests","Users","Officers","Settings","Activity"];
+document.getElementById("nav").innerHTML=items.map(x=>`<button data-page="${x}">${x}</button>`).join("");
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>render(b.dataset.page));
 }
 function render(p){
-page=p;buildNav();
-document.getElementById('pageTitle').textContent=p;
-let sub={'Dashboard':'Your account overview','My Profile':'Your account details','Activity':'Recent account activity','Sell Requests':'Review sell availability requests','Users':'User accounts','Officers':'Officer accounts','Settings':'Commission and rate controls'};
-document.getElementById('pageSub').textContent=sub[p]||'';
-let v=document.getElementById('view');
-if(p==='Dashboard')v.innerHTML=dashboard();
-else if(p==='My Profile')v.innerHTML=profile();
-else if(p==='Activity')v.innerHTML=activity();
-else if(p==='Sell Requests')v.innerHTML=requests();
-else if(p==='Users')v.innerHTML=users();
-else if(p==='Officers')v.innerHTML=officers();
-else if(p==='Settings')v.innerHTML=settings();
-wire()
+document.getElementById("pageTitle").textContent=p;
+let v=document.getElementById("view");
+if(p==="Dashboard")v.innerHTML=dashboard();
+else if(p==="Buy Coins")v.innerHTML=buyPage();
+else if(p==="Buy Requests")v.innerHTML=adminBuyRequests();
+else if(p==="Sell Requests")v.innerHTML=requests();
+else if(p==="Users")v.innerHTML=users();
+else if(p==="Officers")v.innerHTML=officers();
+else if(p==="Settings")v.innerHTML=settings();
+else if(p==="My Profile")v.innerHTML=profile();
+else if(p==="Activity")v.innerHTML=activity();
+document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.textContent===p));
+wire();
 }
+
 function dashboard(){
-if(current.role==='user'){
+if(current.role==="user"){
 let u=db.users.find(x=>x.id===current.id);
-return `<div class="hero"><small>VIRTUAL WALLET BALANCE</small><strong>${money(u.balance)}</strong><span class="sub">Available simulated balance</span></div>
-<div class="grid"><div class="panel stat"><small>Sell status</small><strong style="font-size:20px">${u.sell?'ON':'OFF'}</strong></div><div class="panel stat"><small>Commission earned</small><strong>${money(u.commission)}</strong></div><div class="panel stat"><small>Commission rate</small><strong>${db.settings.commission}%</strong></div></div>
-<div class="panel section"><h2>Sell availability</h2><div class="field"><label>UPI ID (display/reference only)</label><input id="upi" value="${esc(u.upi)}" placeholder="name@bank"></div><label class="toggle"><input id="sellToggle" type="checkbox" ${u.sell?'checked':''}> <b>Sell ${u.sell?'ON':'OFF'}</b></label><p class="sub" style="font-size:12px">Turning this on records your availability for the admin/officer to review. No payment or sell order is executed.</p><button class="btn primary" id="saveSell">Save</button></div>
-<div class="panel section"><h2>Recent activity</h2>${recent()}</div>`
+return `<div class="hero"><small>VIRTUAL WALLET BALANCE</small><strong>${money(u.balance)}</strong><span>Demo balance only</span></div>
+<div class="grid">
+<div class="stat">Sell Status<strong>${u.sell?"ON":"OFF"}</strong></div>
+<div class="stat">Commission<strong>${money(u.commission)}</strong></div>
+<div class="stat">Commission Rate<strong>${db.settings.commission}%</strong></div>
+</div>
+<div class="panel"><h2>Sell availability</h2>
+<div class="field"><label>UPI reference (not used for payments)</label><input id="upi" value="${esc(u.upi)}"></div>
+<label><input type="checkbox" id="sellToggle" ${u.sell?"checked":""}> Sell ON</label>
+<button class="btn primary" id="saveSell">Save</button></div>`;
 }
-if(current.role==='officer')return `<div class="grid"><div class="panel stat"><small>Total users</small><strong>${db.users.length}</strong></div><div class="panel stat"><small>Sell ON</small><strong>${db.users.filter(x=>x.sell).length}</strong></div><div class="panel stat"><small>Commission rate</small><strong>${db.settings.commission}%</strong></div></div><div class="panel section"><h2>Sell availability queue</h2>${requestRows()}</div>`;
-return `<div class="grid"><div class="panel stat"><small>Total users</small><strong>${db.users.length}</strong></div><div class="panel stat"><small>Sell ON</small><strong>${db.users.filter(x=>x.sell).length}</strong></div><div class="panel stat"><small>Virtual wallet total</small><strong>${money(db.users.reduce((s,u)=>s+u.balance,0))}</strong></div></div><div class="panel section"><h2>Operations overview</h2><div class="row"><span>Commission rate</span><b>${db.settings.commission}%</b></div><div class="row"><span>Reference sell rate</span><b>${money(db.settings.sellRate)}</b></div><div class="row"><span>Sell ON users</span><b>${db.users.filter(x=>x.sell).length}</b></div></div><div class="panel section"><h2>Recent activity</h2>${recent()}</div>`
+if(current.role==="officer"){
+return `<div class="grid"><div class="stat">Total users<strong>${db.users.length}</strong></div><div class="stat">Sell ON<strong>${db.users.filter(u=>u.sell).length}</strong></div></div><div class="panel"><h2>Sell requests</h2>${requestRows()}</div>`;
+}
+return `<div class="grid"><div class="stat">Total users<strong>${db.users.length}</strong></div><div class="stat">Buy requests<strong>${db.buyRequests.filter(r=>r.status==="Pending").length}</strong></div><div class="stat">Virtual balance<strong>${money(db.users.reduce((s,u)=>s+u.balance,0))}</strong></div></div><div class="panel"><h2>Admin overview</h2><p>Commission: ${db.settings.commission}%</p><p>Sell rate: ${db.settings.sellRate}</p></div>`;
+}
+
+function buyPage(){
+let mine=db.buyRequests.filter(r=>r.userId===current.id).slice().reverse();
+return `<div class="panel">
+<h2>BUY COINS — DEMO</h2>
+<div class="note">This is a simulated demo. The graphic is NOT a payment QR. Do not send USDT or real funds. No blockchain transaction is accepted or verified.</div>
+<div class="qr"><span>DEMO QR</span></div>
+<p style="text-align:center;font-weight:bold">NOT SCANNABLE — DEMO ONLY</p>
+<div class="row"><span>Minimum demo amount</span><b>50 units</b></div>
+<div class="row"><span>Demo conversion rate</span><b>109 virtual coins / unit</b></div>
+<div class="field"><label>Demo amount (minimum 50)</label><input id="buyAmount" type="number" min="50" step="1" placeholder="Enter 50 or more"></div>
+<div class="field"><label>Demo TXID / Reference</label><input id="buyTxid" maxlength="100" placeholder="Enter sample reference"></div>
+<button class="btn primary wide" id="submitBuy">Submit demo request</button>
+<p class="sub">Admin approval adds simulated coins only. No payment is made.</p>
+</div>
+<div class="panel"><h2>My Requests</h2>
+${mine.length?mine.map(r=>`<div class="row"><span>${r.amount} demo units<br><small>${esc(r.txid)}</small></span><b>${esc(r.status)}</b></div>`).join(""):"<p class='sub'>No requests yet.</p>"}
+</div>`;
+}
+
+function adminBuyRequests(){
+let list=db.buyRequests.slice().reverse();
+return `<div class="panel"><h2>Buy Requests — Demo</h2>
+<p class="sub">These are local demo requests, not verified payments.</p>
+${list.length?`<div class="tablewrap"><table><tr><th>User</th><th>Amount</th><th>Demo TXID</th><th>Coins</th><th>Action</th></tr>
+${list.map(r=>`<tr><td>${esc(r.userName)}<br>${esc(r.userId)}</td><td>${r.amount}</td><td>${esc(r.txid)}</td><td>${r.amount*109}</td><td>${r.status==="Pending"?`<button class="btn primary" data-approve="${r.id}">Success</button> <button class="btn danger" data-reject="${r.id}">Reject</button>`:esc(r.status)}</td></tr>`).join("")}</table></div>`:"<p class='sub'>No requests received.</p>"}
+</div>`;
+}
+
+function requestRows(){
+let list=db.users.filter(u=>u.sell);
+return list.length?list.map(u=>`<div class="row">${esc(u.name)} (${esc(u.id)}) <b>SELL ON</b></div>`).join(""):"<p class='sub'>No Sell ON users.</p>";
+}
+function requests(){return `<div class="panel"><h2>Sell Requests</h2>${requestRows()}</div>`}
+function users(){
+return `<div class="panel"><h2>All Users</h2><div class="tablewrap"><table><tr><th>User</th><th>Balance</th><th>Sell</th></tr>${db.users.map(u=>`<tr><td>${esc(u.name)}<br>${esc(u.id)}</td><td>${money(u.balance)}</td><td>${u.sell?"ON":"OFF"}</td></tr>`).join("")}</table></div></div>`;
+}
+function officers(){
+return `<div class="panel"><h2>Officers</h2>${db.officers.map(o=>`<div class="row">${esc(o.name)} — ${esc(o.id)}</div>`).join("")}
+<h2>Add Officer</h2><div class="field"><label>Name</label><input id="offName"></div><div class="field"><label>Login ID</label><input id="offId"></div><div class="field"><label>Password</label><input id="offPw"></div><button class="btn primary" id="addOfficer">Create Officer</button></div>`;
+}
+function settings(){
+return `<div class="panel"><h2>Settings</h2><div class="field"><label>Commission %</label><input id="commission" type="number" value="${db.settings.commission}"></div><div class="field"><label>Reference sell rate</label><input id="rate" type="number" value="${db.settings.sellRate}"></div><button class="btn primary" id="saveSettings">Save</button></div>`;
 }
 function profile(){
 let u=db.users.find(x=>x.id===current.id);
-return `<div class="panel"><h2>My Profile</h2><div class="row"><span>Name</span><b>${esc(u.name)}</b></div><div class="row"><span>Login ID</span><b>${esc(u.id)}</b></div><div class="row"><span>UPI reference</span><b>${esc(u.upi||'Not added')}</b></div><div class="row"><span>Role</span><b>User</b></div></div>`
+return `<div class="panel"><h2>My Profile</h2><p>Name: ${esc(u.name)}</p><p>User ID: ${esc(u.id)}</p><p>Virtual balance: ${money(u.balance)}</p></div>`;
 }
 function recent(){
-let tx=db.transactions.slice(-5).reverse();
-return tx.length?tx.map(t=>`<div class="row"><span>${esc(t.note)}<small class="sub" style="display:block">${esc(t.date)}</small></span><b>${money(t.amount)}</b></div>`).join(''):'<p class="sub">No activity yet.</p>'
+let list=db.transactions.filter(t=>current.role!=="user"||t.userId===current.id).slice().reverse();
+return list.length?list.map(t=>`<div class="row">${esc(t.note)} <b>${money(t.amount)}</b></div>`).join(""):"<p class='sub'>No activity.</p>";
 }
-function activity(){return `<div class="panel"><h2>Activity history</h2>${recent()}</div>`}
-function requestRows(){
-let list=db.users.filter(u=>u.sell);
-return list.length?`<div class="tablewrap"><table><thead><tr><th>User</th><th>UPI reference</th><th>Status</th></tr></thead><tbody>${list.map(u=>`<tr><td>${esc(u.name)}<br><small>${esc(u.id)}</small></td><td>${esc(u.upi||'—')}</td><td><span class="tag">SELL ON</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="sub">No users currently have Sell ON.</p>'
-}
-function requests(){return `<div class="panel"><h2>Sell availability requests</h2><p class="sub">This is an availability list only. No orders, payments, or transfers are created here.</p>${requestRows()}</div>`}
-function users(){
-return `<div class="panel"><h2>User management</h2><div class="tablewrap"><table><thead><tr><th>Name / ID</th><th>Virtual balance</th><th>UPI reference</th><th>Sell</th></tr></thead><tbody>${db.users.map(u=>`<tr><td>${esc(u.name)}<br><small>${esc(u.id)}</small></td><td>${money(u.balance)}</td><td>${esc(u.upi||'—')}</td><td>${u.sell?'<span class="tag">ON</span>':'<span class="tag off">OFF</span>'}</td></tr>`).join('')}</tbody></table></div></div>`
-}
-function officers(){
-return `<div class="panel"><h2>Officer accounts</h2>${db.officers.map(o=>`<div class="row"><span>${esc(o.name)}<small class="sub" style="display:block">${esc(o.id)}</small></span><span class="tag">ACTIVE</span></div>`).join('')}<div class="section"><h2>Add officer</h2><div class="field"><label>Officer name</label><input id="offName"></div><div class="field"><label>Login ID</label><input id="offId"></div><div class="field"><label>Temporary password</label><input id="offPw"></div><button class="btn primary" id="addOfficer">Create officer</button></div></div>`
-}
-function settings(){
-return `<div class="panel"><h2>System settings</h2><div class="field"><label>Commission rate (%)</label><input id="commission" type="number" min="0" max="100" step=".1" value="${db.settings.commission}"></div><div class="field"><label>Reference sell rate (virtual only)</label><input id="rate" type="number" min="0" step=".01" value="${db.settings.sellRate}"></div><button class="btn primary" id="saveSettings">Save settings</button><p class="sub" style="font-size:12px">Rates are display-only settings for this local simulation. They do not quote or execute real trades.</p></div>`
-}
+function activity(){return `<div class="panel"><h2>Activity</h2>${recent()}</div>`}
+
 function wire(){
-let saveSell=document.getElementById('saveSell');
+let submit=document.getElementById("submitBuy");
+if(submit)submit.onclick=()=>{
+let amount=Number(document.getElementById("buyAmount").value);
+let txid=document.getElementById("buyTxid").value.trim();
+if(!Number.isInteger(amount)||amount<50){toast("Minimum is 50 whole demo units");return}
+if(txid.length<4){toast("Enter a demo reference with at least 4 characters");return}
+db.buyRequests.push({id:"BR"+Date.now(),userId:current.id,userName:current.name,amount,txid,date:new Date().toLocaleString(),status:"Pending"});
+save();toast("Demo request submitted");render("Buy Coins");
+};
+document.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>{
+let r=db.buyRequests.find(x=>x.id===b.dataset.approve);
+if(!r||r.status!=="Pending")return;
+let u=db.users.find(x=>x.id===r.userId);
+if(!u)return;
+let coins=r.amount*109;
+u.balance=Number(u.balance||0)+coins;
+r.status="Approved";
+db.transactions.push({userId:u.id,note:"Demo buy approved",amount:coins,date:new Date().toLocaleString()});
+save();toast("Demo coins added");render("Buy Requests");
+});
+document.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>{
+let r=db.buyRequests.find(x=>x.id===b.dataset.reject);
+if(r&&r.status==="Pending"){r.status="Rejected";save();render("Buy Requests");}
+});
+let saveSell=document.getElementById("saveSell");
 if(saveSell)saveSell.onclick=()=>{
 let u=db.users.find(x=>x.id===current.id);
-u.upi=document.getElementById('upi').value.trim();
-u.sell=document.getElementById('sellToggle').checked;
-save();toast('Availability saved');render('Dashboard')
+u.upi=document.getElementById("upi").value.trim();
+u.sell=document.getElementById("sellToggle").checked;
+save();toast("Saved");render("Dashboard");
 };
-let ss=document.getElementById('saveSettings');
+let ss=document.getElementById("saveSettings");
 if(ss)ss.onclick=()=>{
-let c=Number(document.getElementById('commission').value),r=Number(document.getElementById('rate').value);
-if(c<0||c>100||r<0||!Number.isFinite(c)||!Number.isFinite(r)){toast('Enter valid values');return}
-db.settings.commission=c;db.settings.sellRate=r;save();toast('Settings saved');render('Settings')
+let c=Number(document.getElementById("commission").value);
+let r=Number(document.getElementById("rate").value);
+if(c<0||c>100||r<0){toast("Invalid values");return}
+db.settings.commission=c;db.settings.sellRate=r;save();toast("Settings saved");render("Settings");
 };
-let ao=document.getElementById('addOfficer');
+let ao=document.getElementById("addOfficer");
 if(ao)ao.onclick=()=>{
-let name=document.getElementById('offName').value.trim(),id=document.getElementById('offId').value.trim(),password=document.getElementById('offPw').value;
-if(!name||!id||password.length<6||db.officers.some(x=>x.id===id)){toast('Enter unique ID and password (6+ chars)');return}
-db.officers.push({name,id,password});save();toast('Officer account created');render('Officers')
+let name=document.getElementById("offName").value.trim();
+let id=document.getElementById("offId").value.trim();
+let password=document.getElementById("offPw").value;
+if(!name||!id||password.length<6||db.officers.some(o=>o.id===id)){toast("Enter a unique ID and password of 6+ characters");return}
+db.officers.push({name,id,password});save();toast("Officer created");render("Officers");
+};
 }
-}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
-￼Enter
